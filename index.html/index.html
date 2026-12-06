@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор 2D Маскотов</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+        }
+        #mascot {
+            width: 200px;
+            height: 200px;
+            background-color: #ffcc00;
+            border-radius: 50%;
+            margin: 20px auto;
+            position: relative;
+        }
+        #generate {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Генератор 2D Маскотов</h1>
+    <div id="mascot"></div>
+    <button id="generate">Сгенерировать Маскота</button>
+
+    <script>
+        const mascot = document.getElementById('mascot');
+        const colors = ['#ffcc00', '#ff6699', '#66ccff', '#99ff66', '#ff9966'];
+
+        document.getElementById('generate').onclick = function() {
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            mascot.style.backgroundColor = randomColor;
+            mascot.style.boxShadow = `0 0 10px ${randomColor}`;
+        };
+    </script>
+</body>
+</html>
